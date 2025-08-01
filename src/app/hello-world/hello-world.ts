@@ -60,7 +60,8 @@ export class HelloWorld implements OnInit {
     { id: 4, name: 'Desk Chair', price: 249.99, category: 'Furniture', inStock: true },
     { id: 5, name: 'Notebook', price: 8.99, category: 'Office', inStock: true },
     { id: 6, name: 'Water Bottle', price: 19.99, category: 'Sports', inStock: false },
-    { id: 7, name: 'Headphones', price: 89.99, category: 'Electronics', inStock: true }
+    { id: 7, name: 'Headphones', price: 89.99, category: 'Electronics', inStock: true },
+    { id: 8, name: 'Proten Powder', price: 1000, category: 'Health', inStock: true }
   ];
 
   users: User[] = [];
