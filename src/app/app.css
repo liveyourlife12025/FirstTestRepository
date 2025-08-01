@@ -1,0 +1,23 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.app-container header {
+  background-color: #4CAF50;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+}
+
+.app-container header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.app-container main {
+  flex: 1;
+  padding: 2rem;
+}

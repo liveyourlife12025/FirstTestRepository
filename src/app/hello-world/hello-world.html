@@ -1,0 +1,179 @@
+<div class="hello-world-container">
+  <h1 appHighlight="lightblue" defaultColor="transparent">Hello World!</h1>
+  <p>Welcome to your first Angular component!</p>
+  <p>This is a simple HelloWorld message displayed using Angular.</p>
+  
+  <div class="products-section">
+    <h2 appHighlight="lightgreen" defaultColor="transparent">Products Catalog</h2>
+    <table class="products-table">
+      <thead>
+        <tr>
+          <th appHighlight="rgba(76, 175, 80, 0.3)">ID</th>
+          <th appHighlight="rgba(76, 175, 80, 0.3)">Product Name</th>
+          <th appHighlight="rgba(76, 175, 80, 0.3)">Price</th>
+          <th appHighlight="rgba(76, 175, 80, 0.3)">Category</th>
+          <th appHighlight="rgba(76, 175, 80, 0.3)">In Stock</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (product of products; track product.id) {
+          <tr [class.out-of-stock]="!product.inStock">
+            <td appHighlight="rgba(255, 235, 59, 0.5)">{{ product.id }}</td>
+            <td appHighlight="rgba(255, 235, 59, 0.5)">{{ product.name }}</td>
+            <td appHighlight="rgba(255, 235, 59, 0.5)">${{ product.price | number:'1.2-2' }}</td>
+            <td appHighlight="rgba(255, 235, 59, 0.5)">{{ product.category }}</td>
+            <td appHighlight="rgba(255, 235, 59, 0.5)">
+              <span [class]="product.inStock ? 'in-stock' : 'out-of-stock-text'">
+                {{ product.inStock ? 'Yes' : 'No' }}
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    
+    <!-- Users Section -->
+    <div class="users-section">
+      <div class="section-header">
+        <h2 appHighlight="lightcoral" defaultColor="transparent" style="color: blue;">Users from API</h2>
+        <button (click)="refreshUsers()" class="refresh-btn" [disabled]="loading">
+          {{ loading ? 'Loading...' : 'Refresh Users' }}
+        </button>
+      </div>
+      
+      @if (error) {
+        <div class="error-message">
+          {{ error }}
+        </div>
+      }
+      
+      @if (loading) {
+        <div class="loading-spinner">
+          Loading users...
+        </div>
+      }
+      
+      @if (!loading && users.length > 0) {
+        <table class="users-table">
+          <thead>
+            <tr style="background-color: green; color: black;">
+            <th appHighlight="rgba(0, 0, 255, 0.3)" style="color: black;">ID</th>
+              <th appHighlight="rgba(0, 0, 255, 0.3)">Name</th>
+              <th appHighlight="rgba(255, 107, 107, 0.3)">Username</th>
+              <th appHighlight="rgba(255, 107, 107, 0.3)">Email</th>
+              <th appHighlight="rgba(255, 107, 107, 0.3)">Phone</th>
+              <th appHighlight="rgba(255, 107, 107, 0.3)">Company</th>
+              <th appHighlight="rgba(255, 107, 107, 0.3)">City</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users; track user.id) {
+              <tr>
+                <td appHighlight="rgba(255, 193, 193, 0.5)">{{ user.id }}</td>
+                <td appHighlight="rgba(255, 193, 193, 0.5)">{{ user.name }}</td>
+                <td appHighlight="rgba(255, 193, 193, 0.5)">{{ user.username }}</td>
+                <td appHighlight="rgba(255, 193, 193, 0.5)">
+                  <a [href]="'mailto:' + user.email" class="email-link">{{ user.email }}</a>
+                </td>
+                <td appHighlight="rgba(255, 193, 193, 0.5)">{{ user.phone }}</td>
+                <td appHighlight="rgba(255, 193, 193, 0.5)">{{ user.company.name }}</td>
+                <td appHighlight="rgba(255, 193, 193, 0.5)">{{ user.address.city }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+    
+    <!-- Posts Section -->
+    <div class="posts-section">
+      <div class="section-header">
+        <h2 appHighlight="lightseagreen" defaultColor="transparent">Posts Management</h2>
+        <div class="posts-actions">
+          <button (click)="toggleCreateForm()" class="create-btn">
+            {{ showCreateForm ? 'Cancel' : 'Create Post' }}
+          </button>
+          <button (click)="refreshPosts()" class="refresh-btn" [disabled]="postsLoading">
+            {{ postsLoading ? 'Loading...' : 'Refresh Posts' }}
+          </button>
+        </div>
+      </div>
+      
+      @if (postsError) {
+        <div class="error-message">
+          {{ postsError }}
+        </div>
+      }
+      
+      @if (showCreateForm) {
+        <div class="create-form">
+          <h3>Create New Post</h3>
+          <div class="form-group">
+            <label for="postTitle">Title:</label>
+            <input 
+              id="postTitle"
+              type="text" 
+              [(ngModel)]="newPost.title" 
+              placeholder="Enter post title"
+              class="form-input"
+            />
+          </div>
+          <div class="form-group">
+            <label for="postBody">Body:</label>
+            <textarea 
+              id="postBody"
+              [(ngModel)]="newPost.body" 
+              placeholder="Enter post content"
+              class="form-textarea"
+              rows="4"
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label for="userId">User ID:</label>
+            <input 
+              id="userId"
+              type="number" 
+              [(ngModel)]="newPost.userId" 
+              min="1"
+              max="10"
+              class="form-input"
+            />
+          </div>
+          <button (click)="createPost()" class="submit-btn">Create Post</button>
+        </div>
+      }
+      
+      @if (postsLoading) {
+        <div class="loading-spinner">
+          Loading posts...
+        </div>
+      }
+      
+      @if (!postsLoading && posts.length > 0) {
+        <div class="posts-grid">
+          @for (post of posts; track post.id) {
+            <div class="post-card" appHighlight="rgba(32, 178, 170, 0.1)" defaultColor="white">
+              <div class="post-header">
+                <span class="post-id">Post #{{ post.id }}</span>
+                <span class="post-user">User {{ post.userId }}</span>
+              </div>
+              <h4 class="post-title">{{ post.title }}</h4>
+              <p class="post-body">{{ post.body }}</p>
+              <div class="post-actions">
+                <button (click)="updatePost(post)" class="edit-btn">Edit</button>
+                <button (click)="deletePost(post.id)" class="delete-btn">Delete</button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+    
+    <!-- <div class="directive-demo">
+      <h3>Highlight Directive Demo</h3>
+      <p appHighlight="pink" defaultColor="lightgray">Hover over this text to see pink highlight!</p>
+      <p appHighlight="lightcoral" defaultColor="white">This text highlights in light coral!</p>
+      <p appHighlight="#FFE4B5" defaultColor="transparent">Golden highlight on hover!</p>
+    </div> -->
+  </div>
+</div>
